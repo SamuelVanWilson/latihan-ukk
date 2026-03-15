@@ -7,4 +7,5 @@ session_destroy();
 // Redirect ke login
 header("Location: login_siswa.php");
 exit;
+
 ?>

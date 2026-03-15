@@ -12,22 +12,21 @@ if (isset($_POST['login'])) {
     // Login sebagai Admin
     $query = "SELECT * FROM admin WHERE username='$username' AND password='$password'";
     $result = mysqli_query($conn, $query);
-    
+
     if (mysqli_num_rows($result) == 1) {
         $data = mysqli_fetch_assoc($result);
         $_SESSION['login'] = true;
         $_SESSION['role'] = 'admin';
         $_SESSION['id'] = $data['id'];
         $_SESSION['nama'] = $data['nama_admin'];
-        header("Location: admin/index.php");
+        header("Location: admin/anggota_list.php");
         exit;
     } else {
         $error = "Username atau password admin salah!";
-    }
-        
+    }   
+    
 }
 ?>
-
 <!DOCTYPE html>
 <html>
 <head>

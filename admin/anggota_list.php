@@ -22,6 +22,7 @@ $result = mysqli_query($conn, $query);
     <h1>Daftar Anggota Perpustakaan</h1>
     
     <p><a href="index.php">Kembali ke Dashboard</a></p>
+    <p><a href="anggota_add.php">Tambah Anggota Baru</a></p>
     
     <hr>
     
