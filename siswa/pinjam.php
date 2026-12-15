@@ -8,7 +8,6 @@ if (!isset($_SESSION['login']) || $_SESSION['role'] != 'siswa') {
     exit;
 }
 
-// ===== AMBIL DATA BUKU =====
 $id_buku = $_GET['id'];
 $query = "SELECT * FROM buku WHERE id='$id_buku' AND status_buku='tersedia'";
 $result = mysqli_query($conn, $query);

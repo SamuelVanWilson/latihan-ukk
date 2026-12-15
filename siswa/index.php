@@ -2,13 +2,11 @@
 session_start();
 include '../config.php';
 
-// ===== CEK SESSION SISWA =====
 if (!isset($_SESSION['login']) || $_SESSION['role'] != 'siswa') {
     header("Location: ../login.php");
     exit;
 }
 
-// ===== AMBIL BUKU YANG TERSEDIA =====
 $query = "SELECT * FROM buku WHERE status_buku='tersedia' ORDER BY id DESC";
 $result = mysqli_query($conn, $query);
 ?>

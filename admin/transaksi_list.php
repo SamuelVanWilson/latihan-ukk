@@ -2,13 +2,11 @@
 session_start();
 include '../config.php';
 
-// ===== CEK SESSION ADMIN =====
 if (!isset($_SESSION['login']) || $_SESSION['role'] != 'admin') {
     header("Location: ../login_admin.php");
     exit;
 }
 
-// ===== AMBIL DATA TRANSAKSI DENGAN JOIN =====
 $query = "SELECT t.*, a.nama_anggota, a.kelas, b.judul_buku 
           FROM transaksi t
           JOIN anggota a ON t.id_anggota = a.id
@@ -49,14 +47,14 @@ $result = mysqli_query($conn, $query);
             <td><?= $transaksi['judul_buku'] ?></td>
             <td><?= $transaksi['tgl_pinjam'] ?></td>
             <td><?= $transaksi['tgl_kembali'] ?? '-' ?></td>
-            <td><?= $transaksi['status_transaksi'] ?></td>
+            <td><?= $transaksi['status'] ?></td>
             <td>
-                <?php if ($transaksi['status_transaksi'] == 'menunggu_approve'): ?>
+                <?php if ($transaksi['status'] == 'menunggu disetujui'): ?>
                     <a href="approve_pinjam.php?id=<?= $transaksi['id'] ?>&aksi=setuju" 
                        onclick="return confirm('Setujui peminjaman ini?')">Setujui</a> | 
                     <a href="approve_pinjam.php?id=<?= $transaksi['id'] ?>&aksi=tolak" 
                        onclick="return confirm('Tolak peminjaman ini?')">Tolak</a>
-                <?php elseif ($transaksi['status_transaksi'] == 'dipinjam'): ?>
+                <?php elseif ($transaksi['status'] == 'dipinjam'): ?>
                     <a href="proses_pengembalian.php?id=<?= $transaksi['id'] ?>" 
                        onclick="return confirm('Proses pengembalian buku ini?')">Kembalikan</a>
                 <?php else: ?>

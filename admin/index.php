@@ -2,13 +2,11 @@
 session_start();
 include '../config.php';
 
-// ===== CEK SESSION ADMIN =====
 if (!isset($_SESSION['login']) || $_SESSION['role'] != 'admin') {
     header("Location: ../login.php");
     exit;
 }
 
-// ===== AMBIL DATA BUKU =====
 $query = "SELECT * FROM buku ORDER BY id DESC";
 $result = mysqli_query($conn, $query);
 ?>

@@ -8,7 +8,6 @@ if (!isset($_SESSION['login']) || $_SESSION['role'] != 'siswa') {
     exit;
 }
 
-// ===== AMBIL RIWAYAT PEMINJAMAN SISWA =====
 $id_anggota = $_SESSION['id'];
 $query = "SELECT t.*, b.judul_buku, b.pengarang 
           FROM transaksi t
@@ -16,6 +15,10 @@ $query = "SELECT t.*, b.judul_buku, b.pengarang
           WHERE t.id_anggota='$id_anggota'
           ORDER BY t.id DESC";
 $result = mysqli_query($conn, $query);
+"SELECT t.*, b.judul_buku, b.pengarang
+FROM transaksi t
+JOIN buku b ON t.id_buku = b.id
+WHERE t.id_buku='$id'"
 ?>
 
 <!DOCTYPE html>
@@ -47,7 +50,7 @@ $result = mysqli_query($conn, $query);
             <td><?= $transaksi['pengarang'] ?></td>
             <td><?= $transaksi['tgl_pinjam'] ?></td>
             <td><?= $transaksi['tgl_kembali'] ?? '-' ?></td>
-            <td><?= $transaksi['status_transaksi'] ?></td>
+            <td><?= $transaksi['status'] ?></td>
         </tr>
         <?php endwhile; ?>
     </table>

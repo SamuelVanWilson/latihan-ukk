@@ -2,9 +2,6 @@
 session_start();
 include 'config.php';
 
-// ===== LOGIKA LOGIN =====
-$error = "";
-
 if (isset($_POST['login'])) {
     $username = $_POST['username'];
     $password = $_POST['password'];
@@ -15,14 +12,12 @@ if (isset($_POST['login'])) {
 
     if (mysqli_num_rows($result) == 1) {
         $data = mysqli_fetch_assoc($result);
-        $_SESSION['login'] = true;
         $_SESSION['role'] = 'admin';
-        $_SESSION['id'] = $data['id'];
         $_SESSION['nama'] = $data['nama_admin'];
         header("Location: admin/anggota_list.php");
         exit;
     } else {
-        $error = "Username atau password admin salah!";
+        echo "<script>alert('Username atau password admin salah!')</script>";
     }   
     
 }
@@ -35,9 +30,7 @@ if (isset($_POST['login'])) {
 <body>
     <h1>Login Perpustakaan</h1>
     
-    <?php if ($error): ?>
-        <p style="color: red;"><?= $error ?></p>
-    <?php endif; ?>
+    
     
     <form method="POST">
         <table>
